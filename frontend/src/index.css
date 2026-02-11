@@ -10,7 +10,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #ffffff;
   min-height: 100vh;
 }
 
@@ -25,10 +25,10 @@ code {
 }
 
 .navbar {
-  background: white;
+  background: #000000;
   padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -36,7 +36,7 @@ code {
 }
 
 .navbar h1 {
-  color: #333;
+  color: #ffffff;
   font-size: 24px;
 }
 
@@ -47,13 +47,13 @@ code {
 }
 
 .user-info p {
-  color: #666;
+  color: #ffffff;
 }
 
 .btn {
   padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
+  border: 2px solid #000000;
+  border-radius: 0;
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
@@ -61,23 +61,25 @@ code {
 }
 
 .btn-primary {
-  background: #667eea;
+  background: #000000;
   color: white;
 }
 
 .btn-primary:hover {
-  background: #5568d3;
+  background: #ffffff;
+  color: #000000;
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
 }
 
 .btn-secondary {
-  background: #f56565;
-  color: white;
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
 }
 
 .btn-secondary:hover {
-  background: #e53e3e;
+  background: #000000;
+  color: #ffffff;
 }
 
 .container {
@@ -87,7 +89,7 @@ code {
 
 .loading {
   text-align: center;
-  color: white;
+  color: #000000;
   font-size: 20px;
   margin-top: 50px;
 }
@@ -95,8 +97,8 @@ code {
 .welcome {
   background: white;
   padding: 60px 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  border: 2px solid #000000;
   text-align: center;
 }
 
@@ -115,8 +117,8 @@ code {
 .data-list {
   background: white;
   padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  border: 2px solid #000000;
 }
 
 .data-list h2 {
@@ -135,15 +137,15 @@ code {
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  background: #f7fafc;
-  border-radius: 8px;
-  border-left: 4px solid #667eea;
+  background: #ffffff;
+  border-radius: 0;
+  border: 1px solid #000000;
   transition: all 0.3s ease;
 }
 
 .data-item:hover {
   transform: translateX(5px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 3px 3px 0 #000000;
 }
 
 .data-item-info h3 {
@@ -158,25 +160,25 @@ code {
 
 .btn-access {
   padding: 8px 16px;
-  background: #48bb78;
+  background: #22c55e;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 0;
   cursor: pointer;
   font-weight: 600;
   transition: all 0.3s ease;
 }
 
 .btn-access:hover {
-  background: #38a169;
+  background: #16a34a;
   transform: scale(1.05);
 }
 
 .data-detail {
   background: white;
   padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  border: 2px solid #000000;
 }
 
 .data-detail h2 {
@@ -193,11 +195,12 @@ code {
 }
 
 .error {
-  background: #fed7d7;
-  color: #c53030;
+  background: #ef4444;
+  color: white;
   padding: 15px;
-  border-radius: 5px;
+  border-radius: 0;
   margin-bottom: 20px;
+  border: 2px solid #dc2626;
 }
 
 .back-btn {
@@ -205,15 +208,17 @@ code {
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background: #667eea;
+  background: #000000;
   color: white;
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: 0;
   font-weight: 600;
   transition: all 0.3s ease;
+  border: 2px solid #000000;
 }
 
 .back-btn:hover {
-  background: #5568d3;
+  background: #ffffff;
+  color: #000000;
   transform: translateX(-5px);
 }

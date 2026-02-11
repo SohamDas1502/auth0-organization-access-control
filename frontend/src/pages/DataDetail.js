@@ -29,6 +29,7 @@ const DataDetail = () => {
         
         // Check if it's a 403 error (unauthorized access)
         if (err.response && err.response.status === 403) {
+          setError('UNAUTHORIZED: The contents of this title is not part of your organization');
           alert('Unauthorized access. The contents of this title is not part of your organization');
         } else {
           setError('Failed to load data details');
@@ -68,6 +69,16 @@ const DataDetail = () => {
 
   return (
     <div className="data-detail">
+      <div style={{ 
+        background: '#22c55e', 
+        color: 'white', 
+        padding: '10px 20px', 
+        marginBottom: '20px',
+        fontWeight: 'bold',
+        border: '2px solid #16a34a'
+      }}>
+        ✓ AUTHORIZED - Access Granted
+      </div>
       <h2>{data.title}</h2>
       <p style={{ color: '#999', marginBottom: '20px' }}>
         Organization ID: {data.organization_id}
