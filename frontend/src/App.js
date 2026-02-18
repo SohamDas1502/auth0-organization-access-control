@@ -1,15 +1,15 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { useAuth0 } from '@auth0/auth0-react';
+import { useAuth } from 'react-oidc-context';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import DataList from './pages/DataList';
 import DataDetail from './pages/DataDetail';
 
 function App() {
-  const { isLoading } = useAuth0();
+  const auth = useAuth();
 
-  if (isLoading) {
+  if (auth.isLoading) {
     return <div className="loading">Loading...</div>;
   }
 
@@ -19,6 +19,7 @@ function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/callback" element={<div className="loading">Processing login...</div>} />
           <Route path="/data" element={<DataList />} />
           <Route path="/data/:id" element={<DataDetail />} />
         </Routes>

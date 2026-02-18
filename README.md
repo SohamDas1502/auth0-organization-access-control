@@ -86,4 +86,6 @@ Just one table called `organization_data` with:
 
 The AUTH0_SETUP.md file has detailed instructions for configuring Auth0 if you get stuck.
 
+The TROUBLESHOOTING.md file has solutions for common setup issues, especially database connection problems.
+
 The org IDs need to match exactly with your Auth0 dashboard or it won't work.

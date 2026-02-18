@@ -19,15 +19,27 @@ Check out AUTH0_SETUP.md for detailed Auth0 configuration. Quick version:
 
 ### 2. Database
 
+First, find your PostgreSQL username:
 ```bash
-# Create the database
+whoami  # This is often your PostgreSQL username on macOS
+# Or check existing PostgreSQL users:
+psql postgres -c "\du"
+```
+
+Create the database:
+```bash
 createdb auth0_org_db
 
-# If you need to set a password
+# If that doesn't work, try:
+psql postgres -c "CREATE DATABASE auth0_org_db;"
+
+# If you need to set a password:
 psql -U postgres
 ALTER USER postgres WITH PASSWORD 'yourpassword';
 \q
 ```
+
+**Important**: Note your PostgreSQL username - you'll need it for the `.env` file!
 
 ### 3. Backend Setup
 
@@ -54,10 +66,18 @@ AUTH0_DOMAIN=your-domain.auth0.com
 AUTH0_API_AUDIENCE=https://org-access-api
 AUTH0_ISSUER=https://your-domain.auth0.com/
 
+# IMPORTANT: Replace with YOUR PostgreSQL username and password
+# Common usernames: postgres, your system username (macOS)
+# If no password: postgresql://username@localhost:5432/auth0_org_db
 DATABASE_URL=postgresql://postgres:yourpassword@localhost:5432/auth0_org_db
 
 CORS_ORIGINS=http://localhost:3000
 ```
+
+**Common DATABASE_URL examples**:
+- macOS (no password): `postgresql://yourname@localhost:5432/auth0_org_db`
+- With password: `postgresql://postgres:mypassword@localhost:5432/auth0_org_db`
+- Default postgres: `postgresql://postgres@localhost:5432/auth0_org_db`
 
 ### 4. Add sample data
 
@@ -164,6 +184,7 @@ SELECT id, title, organization_id FROM organization_data;
 - Is PostgreSQL running?
 - Check DATABASE_URL in .env
 - Does auth0_org_db exist?
+- **Is the username correct?** See [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
 **CORS errors**
 - Backend: check CORS_ORIGINS in .env
@@ -181,6 +202,8 @@ SELECT id, title, organization_id FROM organization_data;
 **"Client not authorized to access resource server"**
 - Go to Auth0 → APIs → your API → Machine to Machine Apps
 - Toggle your SPA to Authorized
+
+For more detailed solutions, check [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
 ## What's next
 

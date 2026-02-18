@@ -11,14 +11,10 @@ token_auth_scheme = HTTPBearer()
 class VerifyToken:
     def __init__(self):
         self.config = {
-            "DOMAIN": settings.AUTH0_DOMAIN,
-            "API_AUDIENCE": settings.AUTH0_API_AUDIENCE,
-            "ISSUER": settings.AUTH0_ISSUER,
+            "AUTHORITY": settings.OIDC_AUTHORITY,
+            "AUDIENCE": settings.OIDC_AUDIENCE,
+            "CLIENT_ID": settings.OIDC_CLIENT_ID,
         }
-        
-        # Get JWKS
-        jwks_url = f'https://{self.config["DOMAIN"]}/.well-known/jwks.json'
-        self.jwks_client = None
 
     async def verify(
         self,
@@ -27,8 +23,8 @@ class VerifyToken:
         token = credentials.credentials
         
         try:
-            # Get the JWKS
-            jwks_url = f'https://{self.config["DOMAIN"]}/.well-known/jwks.json'
+            # Get the JWKS from Auth0
+            jwks_url = f'{self.config["AUTHORITY"]}/.well-known/jwks.json'
             async with httpx.AsyncClient() as client:
                 jwks_response = await client.get(jwks_url)
                 jwks = jwks_response.json()
@@ -49,12 +45,13 @@ class VerifyToken:
                     break
             
             if rsa_key:
+                # For Auth0, we validate against the issuer and API audience
                 payload = jwt.decode(
                     token,
                     rsa_key,
                     algorithms=["RS256"],
-                    audience=self.config["API_AUDIENCE"],
-                    issuer=self.config["ISSUER"],
+                    audience=self.config["AUDIENCE"],
+                    issuer=f'{self.config["AUTHORITY"]}/',
                 )
                 return payload
             else:
@@ -76,6 +73,7 @@ class VerifyToken:
 
 
 def get_user_org_id(payload: dict) -> Optional[str]:
-    """Extract organization ID from the token payload"""
-    # Auth0 includes organization ID in the token
+    """Extract organization ID from the token payload
+    Auth0 includes organization ID in the org_id claim
+    """
     return payload.get("org_id")

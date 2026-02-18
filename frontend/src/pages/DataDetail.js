@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
+import { useAuth } from 'react-oidc-context';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 
 const DataDetail = () => {
   const { id } = useParams();
-  const { getAccessTokenSilently } = useAuth0();
+  const auth = useAuth();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -13,7 +13,7 @@ const DataDetail = () => {
   useEffect(() => {
     const fetchDataDetail = async () => {
       try {
-        const token = await getAccessTokenSilently();
+        const token = auth.user?.access_token;
         const response = await axios.get(
           `${process.env.REACT_APP_API_URL}/api/data/${id}`,
           {
@@ -39,7 +39,7 @@ const DataDetail = () => {
     };
 
     fetchDataDetail();
-  }, [id, getAccessTokenSilently]);
+  }, [id, auth]);
 
   if (loading) {
     return <div className="loading">Loading...</div>;

@@ -1,24 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
+import { useAuth } from 'react-oidc-context';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 const DataList = () => {
-  const { isAuthenticated, getAccessTokenSilently, loginWithRedirect } = useAuth0();
+  const auth = useAuth();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      loginWithRedirect();
+    if (!auth.isAuthenticated) {
+      auth.signinRedirect();
       return;
     }
 
     const fetchData = async () => {
       try {
-        const token = await getAccessTokenSilently();
+        const token = auth.user?.access_token;
         const response = await axios.get(
           `${process.env.REACT_APP_API_URL}/api/data`,
           {
@@ -37,7 +37,7 @@ const DataList = () => {
     };
 
     fetchData();
-  }, [isAuthenticated, getAccessTokenSilently, loginWithRedirect]);
+  }, [auth]);
 
   const handleAccessClick = (id) => {
     navigate(`/data/${id}`);

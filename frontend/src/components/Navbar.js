@@ -1,26 +1,26 @@
 import React from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
+import { useAuth } from 'react-oidc-context';
 
 const Navbar = () => {
-  const { user, isAuthenticated, loginWithRedirect, logout } = useAuth0();
+  const auth = useAuth();
 
   return (
     <nav className="navbar">
-      <h1>Auth0 Org Access Control</h1>
+      <h1>OIDC Organization Access Control</h1>
       <div className="user-info">
-        {isAuthenticated ? (
+        {auth.isAuthenticated ? (
           <>
-            <p>Welcome, {user.name}</p>
+            <p>Welcome, {auth.user?.profile?.name || auth.user?.profile?.email}</p>
             <button
               className="btn btn-secondary"
-              onClick={() => logout({ returnTo: window.location.origin })}
+              onClick={() => auth.removeUser()}
             >
               Logout
             </button>
           </>
         ) : (
-          <button className="btn btn-primary" onClick={() => loginWithRedirect()}>
-            Login
+          <button className="btn btn-primary" onClick={() => auth.signinRedirect()}>
+            Login with Auth0
           </button>
         )}
       </div>

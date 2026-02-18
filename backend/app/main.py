@@ -8,7 +8,7 @@ from app.database import get_db, init_db, OrganizationData
 from app.schemas import OrganizationDataResponse, OrganizationDataListItem, OrganizationDataCreate
 from app.auth import VerifyToken, get_user_org_id
 
-app = FastAPI(title="Auth0 Organization Access Control API")
+app = FastAPI(title="Auth0 OIDC Organization Access Control API")
 
 # Configure CORS
 origins = settings.CORS_ORIGINS.split(",")
@@ -30,7 +30,7 @@ verify_token = VerifyToken()
 
 @app.get("/")
 def read_root():
-    return {"message": "Auth0 Organization Access Control API"}
+    return {"message": "Auth0 OIDC Organization Access Control API"}
 
 
 @app.get("/api/data", response_model=List[OrganizationDataListItem])

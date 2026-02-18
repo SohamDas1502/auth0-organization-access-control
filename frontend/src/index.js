@@ -1,26 +1,30 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { Auth0Provider } from '@auth0/auth0-react';
+import { AuthProvider } from 'react-oidc-context';
 import { BrowserRouter } from 'react-router-dom';
 import './index.css';
 import App from './App';
+
+const oidcConfig = {
+  authority: process.env.REACT_APP_OIDC_AUTHORITY,
+  client_id: process.env.REACT_APP_OIDC_CLIENT_ID,
+  redirect_uri: process.env.REACT_APP_OIDC_REDIRECT_URI,
+  scope: process.env.REACT_APP_OIDC_SCOPE,
+  response_type: 'code',
+  post_logout_redirect_uri: window.location.origin,
+  extraQueryParams: {
+    audience: process.env.REACT_APP_OIDC_AUDIENCE,
+  },
+};
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
   <React.StrictMode>
-    <Auth0Provider
-      domain={process.env.REACT_APP_AUTH0_DOMAIN}
-      clientId={process.env.REACT_APP_AUTH0_CLIENT_ID}
-      authorizationParams={{
-        redirect_uri: window.location.origin,
-        audience: process.env.REACT_APP_AUTH0_AUDIENCE,
-        scope: "openid profile email"
-      }}
-    >
+    <AuthProvider {...oidcConfig}>
       <BrowserRouter>
         <App />
       </BrowserRouter>
-    </Auth0Provider>
+    </AuthProvider>
   </React.StrictMode>
 );
